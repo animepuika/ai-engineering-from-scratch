@@ -20,6 +20,7 @@ def call_with_sdk():
     )
     print(f"SDK response: {response.content[0].text}")
     print(f"Tokens used: {response.usage.input_tokens} in, {response.usage.output_tokens} out")
+    print(f"Full SDK object: {response}")
 
 
 def call_raw_http():
@@ -28,7 +29,8 @@ def call_raw_http():
         print("Set ANTHROPIC_API_KEY environment variable first")
         return
 
-    url = "https://api.anthropic.com/v1/messages"
+    base_url = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com")
+    url = f"{base_url}/v1/messages"
     headers = {
         "Content-Type": "application/json",
         "x-api-key": api_key,
@@ -45,6 +47,7 @@ def call_raw_http():
         result = json.loads(resp.read())
         print(f"Raw HTTP response: {result['content'][0]['text']}")
         print(f"Tokens used: {result['usage']['input_tokens']} in, {result['usage']['output_tokens']} out")
+        print(f"Full JSON result: {result}")
 
 
 if __name__ == "__main__":
@@ -53,3 +56,4 @@ if __name__ == "__main__":
     call_with_sdk()
     print("\n2. Using raw HTTP:")
     call_raw_http()
+
